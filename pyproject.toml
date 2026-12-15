@@ -39,7 +39,7 @@ Issues = "https://github.com/station-guide/station-python/issues"
 Repository = "https://github.com/station-guide/station-python"
 
 [dependency-groups]
-dev = ["pytest>=9.0.3", "twine>=6.2.0"]
+dev = ["pytest>=9.2.0", "twine>=7.0.0"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]

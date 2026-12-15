@@ -22,6 +22,8 @@ station.track_value("checkout_total", 24.95)
 
 station.capture_count("background_job_started")
 station.capture_value("api_latency_ms", 142)
+
+station.close()
 ```
 
 Instead of calling `set_api_key`, you can set the `STATION_API_KEY` environment
@@ -60,6 +62,16 @@ immediately.
 
 Fire-and-forget version of `track_value`. It schedules the request and returns
 immediately.
+
+### `close()`
+
+Waits for queued capture tasks and closes the HTTP session. Call it before
+shutdown when capture attempts should finish; use track methods when the send
+attempt must finish before continuing. Closing does not guarantee ingestion
+after a network failure.
+
+`Client()` creates an independent client with the same methods and reads
+`STATION_API_KEY` when constructed. Close each explicit client when finished.
 
 Network errors do not interrupt your application flow. Enable debug mode if you
 want failed event submissions logged during development or diagnostics. The
